@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><title>SOLANA | BRIDGE NODE</title>
+    <link href='https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Michroma&display=swap' rel='stylesheet'>
+    <style>:root{--p:#00f2ff;--s:#7000ff;--bg:#000;} body{background:#000;color:#fff;font-family:Michroma;overflow:hidden;} 
+    canvas{position:fixed;inset:0;z-index:1;opacity:0.3;} .hud{position:fixed;top:40px;left:40px;z-index:100;border-left:2px solid var(--p);padding-left:20px;} 
+    .connect-card{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:400px;background:rgba(255,255,255,0.02);border:1px solid rgba(0,242,255,0.2);padding:40px;text-align:center;backdrop-filter:blur(20px);z-index:10;} 
+    .btn{background:var(--p);color:#000;border:none;padding:15px 40px;font-family:Orbitron;font-weight:900;cursor:pointer;margin-top:30px;transition:0.4s;clip-path:polygon(10% 0, 100% 0, 90% 100%, 0% 100%);} 
+    .btn:hover{box-shadow:0 0 50px var(--p);transform:scale(1.05);} .addr{font-size:9px;color:var(--p);margin-top:15px;word-break:break-all;}</style></head>
+    <body><canvas id='c'></canvas><div class='hud'>NODE: SOLANA_BRIDGE_V118<br>STATUS: <span id='status'>AWAITING_HANDSHAKE</span></div>
+    <div class='connect-card'><h1 style='font-family:Orbitron;letter-spacing:5px;'>SOLANA_BRIDGE</h1><p style='font-size:10px;opacity:0.5;'>SECURE MAINNET GATEWAY</p>
+    <button class='btn' id='connectBtn' onclick='connect()'>CONNECT_TRUST_WALLET</button><div class='addr' id='walletAddr'></div></div>
+    <script>
+    async function connect() { 
+        const btn = document.getElementById('connectBtn');
+        if (window.solana && window.solana.isPhantom) { 
+            try { 
+                const resp = await window.solana.connect();
+                document.getElementById('walletAddr').innerText = 'LINKED: ' + resp.publicKey.toString();
+                document.getElementById('status').innerText = 'HANDSHAKE_STABLE';
+                btn.innerText = 'WALLET_LOCKED'; btn.style.background = '#00ff75';
+            } catch (err) { alert('Handshake Rejected'); }
+        } else { alert('Solana Provider Not Found. Please open in Trust Wallet or Phantom Browser.'); }
+    }
+    const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let w,h,t=0;function res(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;}res();
+    function draw(){t+=0.01;ctx.fillStyle='rgba(0,0,0,0.15)';ctx.fillRect(0,0,w,h);ctx.strokeStyle='var(--p)';ctx.lineWidth=0.5;
+    for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(w/2,h/2,100+i*40+Math.sin(t+i)*30,0,Math.PI*2);ctx.stroke();}requestAnimationFrame(draw);}draw();
+    </script></body></html>
